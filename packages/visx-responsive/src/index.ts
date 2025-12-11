@@ -5,6 +5,8 @@ export { default as withParentSize } from './enhancers/withParentSize';
 export type { WithParentSizeProvidedProps } from './enhancers/withParentSize';
 export { default as withScreenSize } from './enhancers/withScreenSize';
 export type { WithScreenSizeProvidedProps } from './enhancers/withScreenSize';
+export { default as withResponsiveChart } from './enhancers/withResponsiveChart';
+export type { WithResponsiveChartProvidedProps } from './enhancers/withResponsiveChart';
 export { default as useParentSize } from './hooks/useParentSize';
 export type { UseParentSizeConfig, ParentSizeState } from './hooks/useParentSize';
 export { default as useScreenSize } from './hooks/useScreenSize';
