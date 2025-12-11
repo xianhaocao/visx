@@ -147,6 +147,56 @@ const ChartWithParentSize = withParentSize(MySuperCoolVisxChart);
 const chartToRender = <ChartWithParentSize myProp="string" initialWidth={400} />;
 ```
 
+### `withResponsiveChart`
+
+If you need a more advanced responsive chart solution with multiple strategies, breakpoint support,
+and both debounce and throttle options, you can use `withResponsiveChart()`. The resulting component will pass `width` and `height` props to the wrapped component, along with breakpoint information and configuration.
+
+#### Props
+
+- `initialSize` - initial chart size used before the parent size is determined, defaults to `{ width: 0, height: 0 }`.
+- `strategy` - responsive strategy to use, can be 'fixed', 'fit', 'stretch', 'cover', or 'contain', defaults to 'fit'.
+- `aspectRatio` - aspect ratio to maintain when using 'fit' or 'contain' strategy, defaults to `1` (square).
+- `breakpoints` - object defining breakpoints and their corresponding chart configurations.
+- `resizeHandlerType` - resize handler type to use, can be 'debounce' or 'throttle', defaults to 'debounce'.
+- `debounceSettings` - debounce configuration, includes `debounceTime` (defaults to 300ms) and `enableDebounceLeadingCall` (defaults to true).
+- `throttleSettings` - throttle configuration, includes `throttleTime` (defaults to 300ms) and `enableThrottleLeadingCall` (defaults to true).
+- `onResize` - callback function that is called when the chart size changes.
+- `resizeObserverPolyfill` - custom ResizeObserver polyfill to use if needed.
+
+#### Example
+
+```tsx
+import { withResponsiveChart } from '@visx/responsive';
+
+const Chart = ({ width, height, breakpoint, config }: { width: number; height: number; breakpoint?: string; config?: any }) => {
+  return (
+    <svg width={width} height={height}>
+      {/* chart content */}
+    </svg>
+  );
+};
+
+const ResponsiveChart = withResponsiveChart(Chart);
+
+const breakpoints = {
+  '320': { width: 320, height: 240 }, // Mobile
+  '768': { width: 768, height: 480 }, // Tablet
+  '1024': { width: 1024, height: 600 }, // Desktop
+};
+
+const chartToRender = (
+  <ResponsiveChart
+    strategy="fit"
+    aspectRatio={16 / 9}
+    breakpoints={breakpoints}
+    resizeHandlerType="debounce"
+    debounceSettings={{ debounceTime: 300, enableDebounceLeadingCall: true }}
+    onResize={(size) => console.log('Chart resized:', size)}
+  />
+);
+```
+
 ## Components
 
 ### `ParentSize`
